@@ -1,7 +1,7 @@
 version: '3'
 
 services:
-  drawio:
+  wetty:
     image: wettyoss/wetty:${WETTY_VERSION:-latest}
     restart: unless-stopped
     env_file: .env
