@@ -12,10 +12,13 @@ services:
         target: /multimedia
     networks:
       - jellyfin
+      - shared_net
     ports:
-      - ${JELLYFIN_HTTP_PORT:-8096}:8096
       - ${JELLYFIN_DISCOVERY_PORT:-7359}:7359/udp
 
 networks:
   jellyfin:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

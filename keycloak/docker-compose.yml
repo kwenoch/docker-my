@@ -10,8 +10,7 @@ services:
       - ${KC_APP_ROOT:-/opt/persistent-storage/keycloak/app}/x509:/etc/x509/https
     networks:
       - keycloak
-    ports:
-      - ${KC_HTTPS_PORT:-8443}:${KC_HTTPS_PORT:-8443}
+      - shared_net
     depends_on:
       - postgres
   postgres:
@@ -26,3 +25,6 @@ services:
 networks:
   keycloak:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

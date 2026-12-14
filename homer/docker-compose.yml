@@ -8,9 +8,11 @@ services:
     user: ${USER_UID:-1000}:${USER_GID:-1000}
     networks:
       - homer
-    ports:
-      - ${HOMER_APP_PORT:-8080}:8080
+      - shared_net
 
 networks:
   homer:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

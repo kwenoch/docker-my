@@ -7,8 +7,7 @@ services:
       - ${VAULTWARDEN_APP_ROOT:-/opt/persistent-storage/vaultwarden/app}:/data
     networks:
       - vaultwarden
-    ports:
-      - ${VAULTWARDEN_HTTP_PORT:-8080}:80
+      - shared_net
     depends_on:
       - postgres
 
@@ -24,3 +23,6 @@ services:
 networks:
   vaultwarden:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

@@ -16,8 +16,7 @@ services:
       - ${OVERLEAF_APP_ROOT:-/opt/persistent-storage/overleaf/app}:/var/lib/overleaf
     networks:
       - sharelatex
-    ports:
-      - ${OVERLEAF_HTTP_PORT:-8080}:80
+      - shared_net
     depends_on:
       redis:
         condition: service_started
@@ -56,3 +55,6 @@ services:
 networks:
   sharelatex:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

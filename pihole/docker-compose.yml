@@ -7,19 +7,19 @@ services:
       - ${PIHOLE_APP_ROOT:-/opt/persistent-storage/pihole/app}:/etc/pihole
     networks:
       - pihole
+      - shared_net
     ports:
       - ${PIHOLE_DNS_PORT:-53}:53/tcp
       - ${PIHOLE_DNS_PORT:-53}:53/udp
-      - ${PIHOLE_HTTPS_PORT:-8443}:443
       # uncomment below for dhcp support
       #- 67:67/udp
       # uncomment below for ntp support
-      #- 123:123/udp
-    #cap_add:
+      - 123:123/udp
+    cap_add:
       # uncomment below for dhcp support
       #- NET_ADMIN
       # uncomment below for ntp support
-      #- SYS_TIME
+      - SYS_TIME
     depends_on:
       - dnscrypt-proxy
   dnscrypt-proxy:
@@ -35,3 +35,6 @@ services:
 networks:
   pihole:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

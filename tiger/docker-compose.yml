@@ -6,9 +6,11 @@ services:
     user: ${USER_UID:-1000}:${USER_GID:-1000}
     networks:
       - tiger
-    ports:
-      - ${TIGER_HTTP_PORT:-8080}:8080
+      - shared_net
 
 networks:
   tiger:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

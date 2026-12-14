@@ -6,9 +6,11 @@ services:
     user: ${USER_UID:-1000}:${USER_GID:-1000}
     networks:
       - drawio
-    ports:
-      - ${DRAWIO_HTTP_PORT:-8080}:8080
+      - shared_net
 
 networks:
   drawio:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true

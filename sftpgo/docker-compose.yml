@@ -11,10 +11,11 @@ services:
       - ${SFTPGO_HOME_ROOT:-/opt/persistent-storage/sftpgo/app/home}:/var/lib/sftpgo
     networks:
       - sftpgo
-    ports:
-      - ${SFTPGO_HTTP_PORT:-8080}:8080
-      - ${SFTPGO_DAV_PORT:-8090}:8090
+      - shared_net
 
 networks:
   sftpgo:
     enable_ipv6: true
+  shared_net:
+    enable_ipv6: true
+    external: true
