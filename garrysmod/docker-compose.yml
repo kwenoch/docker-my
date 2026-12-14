@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   garrysmod:
     image: ghcr.io/kwenoch/srcds:${SRCDS_VERSION:-latest}

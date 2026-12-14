@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   overleaf:
     image: pingwin02/sharelatex-arm:${OVERLEAF_VERSION:-latest}

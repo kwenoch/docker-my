@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   mcserver:
     image: ghcr.io/kwenoch/mcserver:${MCSERVER_VERSION:-latest}

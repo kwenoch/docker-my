@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   h2server:
     image: ghcr.io/kwenoch/h2server:${H2SERVER_VERSION:-latest}

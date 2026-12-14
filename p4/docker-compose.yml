@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   p4:
     image: ghcr.io/perplexedtheta/p4:${P4_VERSION:-latest}

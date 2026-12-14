@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   hl2mp:
     image: ghcr.io/kwenoch/srcds:${SRCDS_VERSION:-latest}

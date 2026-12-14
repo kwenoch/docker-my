@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   ts3server:
     image: ghcr.io/kwenoch/ts3server:${TS3SERVER_VERSION:-latest}

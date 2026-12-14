@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   tiger:
     image: ghcr.io/kwenoch/tiger:${TIGER_VERSION:-latest}
